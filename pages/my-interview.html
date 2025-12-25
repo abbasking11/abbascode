@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPrep Pro | Ace Your Next Interview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="/index.html">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: #3a86ff;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(58, 134, 255, 0.2);
+        }
+        
+        .btn:hover {
+            background-color: #2667d6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(58, 134, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #8338ec;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #6a2bc4;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #718096;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* Navbar Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3a86ff;
+        }
+        
+        .logo-text span {
+            color: #8338ec;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #3a86ff;
+        }
+        
+        .nav-links a.active {
+            color: #3a86ff;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #3a86ff;
+            bottom: -5px;
+            left: 0;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #3a86ff;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background-color: rgba(58, 134, 255, 0.05);
+            top: -200px;
+            right: -100px;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: rgba(131, 56, 236, 0.05);
+            bottom: -100px;
+            left: -50px;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.2rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 30px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #3a86ff;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        /* Common Questions */
+        .questions {
+            background-color: #f8f9fa;
+        }
+        
+        .questions-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            margin: 0 5px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .tab-btn.active {
+            background-color: #3a86ff;
+            color: white;
+            border-color: #3a86ff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .question-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .question-item p {
+            color: #4a5568;
+        }
+        
+        /* Practice Section */
+        .practice-section {
+            background-color: white;
+        }
+        
+        .practice-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .practice-text {
+            flex: 1;
+        }
+        
+        .practice-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .practice-text p {
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .practice-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .practice-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .practice-features i {
+            color: #3a86ff;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .practice-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .practice-image img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #3a86ff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #cbd5e0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 50px;
+            }
+            
+            .practice-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Interview Simulator Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 10px;
+            padding: 40px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #718096;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e53e3e;
+        }
+        
+        .modal h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        
+        .interview-question {
+            background-color: #f7fafc;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .interview-question h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .answer-area {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            resize: vertical;
+        }
+        
+        .interview-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .timer {
+            font-weight: 600;
+            color: #3a86ff;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-text">Interview<span>Prep</span> Pro</div>
+                </a>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#questions">Questions</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#" class="btn btn-secondary" id="simulatorBtn">Simulator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Ace Your Next Interview with Confidence</h1>
+                    <p>Master common interview questions, practice with our AI simulator, and get personalized feedback to land your dream job.</p>
+                    <a href="#questions" class="btn">Explore Questions</a>
+                    <a href="#" class="btn btn-secondary" id="startPracticeBtn">Start Practice Interview</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Using Font Awesome as placeholder for interview illustration -->
+                    <div style="font-size: 8rem; color: #3a86ff;">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Everything You Need to Succeed</h2>
+                <p>Our comprehensive platform provides all the tools and resources to prepare for any interview scenario.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Common Questions</h3>
+                    <p>Access hundreds of frequently asked interview questions categorized by job type and industry.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Practice</h3>
+                    <p>Practice with our AI-powered interview simulator that provides real-time feedback on your answers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Expert Tips</h3>
+                    <p>Learn proven strategies from career coaches and hiring managers to stand out from other candidates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Questions Section -->
+    <section class="questions" id="questions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Common Interview Questions</h2>
+                <p>Browse questions by category and prepare your answers in advance.</p>
+            </div>
+            
+            <div class="questions-tabs">
+                <button class="tab-btn active" data-tab="behavioral">Behavioral</button>
+                <button class="tab-btn" data-tab="technical">Technical</button>
+                <button class="tab-btn" data-tab="leadership">Leadership</button>
+                <button class="tab-btn" data-tab="situational">Situational</button>
+                <button class="tab-btn" data-tab="general">General</button>
+            </div>
+            
+            <div class="tab-content active" id="behavioral">
+                <div class="question-list">
+                    <div class="question-item">
+                        <h4>Tell me about a time you faced a challenge at work and how you overcame it.</h4>
+                        <p><strong>What interviewers look for:</strong> Problem-solving skills, resilience, and the ability to learn from difficulties.</p>
+                    </div>
+                    
+                    <div class="question-item">
+                        <h4>Describe a situation where you had to work with a difficult colleague.</h4>
+                        <p><strong>What interviewers look for:</strong> Conflict resolution skills, emotional intelligence, and teamwork abilities.</p>
+                    </div>
+                    
+                    <div class="question-item">
+                        <h4>Give an example of a goal you didn't meet and how you handled it.</h4>
+                        <p><strong>What interviewers look for:</strong> Accountability, learning from failure, and resilience.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="technical">
+                <div class="question-list">
+                    <div class="question-item">
+                        <h4>Explain a complex technical concept to a non-technical person.</h4>
+                        <p><strong>What interviewers look for:</strong> Communication skills, depth of understanding, and ability to simplify complex topics.</p>
+                    </div>
+                    
+                    <div class="question-item">
+                        <h4>Describe your approach to troubleshooting a technical problem.</h4>
+                        <p><strong>What interviewers look for:</strong> Systematic thinking, problem-solving methodology, and persistence.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="leadership">
+                <div class="question-list">
+                    <div class="question-item">
+                        <h4>Describe your leadership style and give an example of how you've used it.</h4>
+                        <p><strong>What interviewers look for:</strong> Self-awareness, adaptability, and effectiveness as a leader.</p>
+                    </div>
+                    
+                    <div class="question-item">
+                        <h4>How do you motivate a team that's falling behind on a project?</h4>
+                        <p><strong>What interviewers look for:</strong> Motivational strategies, team management, and crisis handling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section class="practice-section" id="practice">
+        <div class="container">
+            <div class="practice-container">
+                <div class="practice-text">
+                    <h2>Practice Makes Perfect</h2>
+                    <p>Use our interview simulator to practice answering questions in real-time. Get instant feedback on your responses, pacing, and content.</p>
+                    
+                    <ul class="practice-features">
+                        <li><i class="fas fa-check-circle"></i> Realistic interview scenarios</li>
+                        <li><i class="fas fa-check-circle"></i> Voice recognition for practice</li>
+                        <li><i class="fas fa-check-circle"></i> Performance analytics</li>
+                        <li><i class="fas fa-check-circle"></i> Customizable question sets</li>
+                    </ul>
+                    
+                    <a href="#" class="btn" id="startSimulatorBtn">Start Practice Interview</a>
+                </div>
+                
+                <div class="practice-image">
+                    <!-- Using Font Awesome as placeholder for practice illustration -->
+                    <div style="font-size: 8rem; color: #8338ec;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="resources">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>InterviewPrep Pro</h3>
+                    <p>Your comprehensive solution for interview preparation. We provide the tools, resources, and practice you need to succeed.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#questions">Interview Questions</a></li>
+                        <li><a href="#practice">Practice Simulator</a></li>
+                        <li><a href="#tips">Tips & Strategies</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Industry Guides</a></li>
+                        <li><a href="#">Salary Negotiation</a></li>
+                        <li><a href="#">Follow-up Templates</a></li>
+                        <li><a href="#">Company Research</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:support@interviewpreppro.com">support@interviewpreppro.com</a></li>
+                        <li><a href="#">Live Chat</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 InterviewPrep Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interview Simulator Modal -->
+    <div class="modal" id="interviewModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2>Practice Interview Simulator</h2>
+            <p>Answer the following questions as you would in a real interview. Take your time and be thoughtful with your responses.</p>
+            
+            <div class="interview-question">
+                <h3>Question 1: Tell me about yourself.</h3>
+                <p>This is often the first question in an interview. Provide a concise summary of your professional background, key skills, and what brings you to this role.</p>
+                
+                <textarea class="answer-area" placeholder="Type your answer here... You can also practice speaking out loud."></textarea>
+                
+                <div class="interview-controls">
+                    <div class="timer">Time: <span id="timer">05:00</span></div>
+                    <button class="btn" id="nextQuestionBtn">Next Question</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" id="getFeedbackBtn">Get Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Tab functionality for questions section
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Interview Simulator Modal
+        const interviewModal = document.getElementById('interviewModal');
+        const simulatorBtn = document.getElementById('simulatorBtn');
+        const startPracticeBtn = document.getElementById('startPracticeBtn');
+        const startSimulatorBtn = document.getElementById('startSimulatorBtn');
+        const closeModalBtn = document.getElementById('closeModal');
+        const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+        const getFeedbackBtn = document.getElementById('getFeedbackBtn');
+        const timerElement = document.getElementById('timer');
+        
+        // Open modal when any of the simulator buttons are clicked
+        [simulatorBtn, startPracticeBtn, startSimulatorBtn].forEach(btn => {
+            btn.addEventListener('click', () => {
+                interviewModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                startTimer();
+            });
+        });
+        
+        // Close modal
+        closeModalBtn.addEventListener('click', () => {
+            interviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            resetTimer();
+        });
+        
+        // Close modal when clicking outside
+        interviewModal.addEventListener('click', (e) => {
+            if (e.target === interviewModal) {
+                interviewModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                resetTimer();
+            }
+        });
+        
+        // Next question button
+        let currentQuestion = 1;
+        const questions = [
+            {
+                title: "Question 1: Tell me about yourself.",
+                description: "This is often the first question in an interview. Provide a concise summary of your professional background, key skills, and what brings you to this role."
+            },
+            {
+                title: "Question 2: Why do you want to work for our company?",
+                description: "Interviewers want to see that you've done your research and are genuinely interested in their organization, not just any job."
+            },
+            {
+                title: "Question 3: What is your greatest strength?",
+                description: "Choose a strength that's relevant to the role and provide a specific example of how you've used it in a professional setting."
+            },
+            {
+                title: "Question 4: What is your greatest weakness?",
+                description: "Be honest but strategic. Choose a real weakness that you're actively working to improve, and explain the steps you're taking."
+            }
+        ];
+        
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length) {
+                currentQuestion++;
+                const question = questions[currentQuestion - 1];
+                document.querySelector('.interview-question h3').textContent = question.title;
+                document.querySelector('.interview-question p').textContent = question.description;
+                document.querySelector('.answer-area').value = '';
+                
+                // Update button text for last question
+                if (currentQuestion === questions.length) {
+                    nextQuestionBtn.textContent = 'Finish Practice';
+                }
+                
+                // Reset timer for new question
+                resetTimer();
+                startTimer();
+            } else {
+                // Finish practice session
+                alert('Practice session completed! Click "Get Feedback" to see how you did.');
+                nextQuestionBtn.textContent = 'Next Question';
+                currentQuestion = 1;
+                const question = questions[0];
+                document.querySelector('.interview-question h3').textContent = question.title;
+                document.querySelector('.interview-question p').textContent = question.description;
+                document.querySelector('.answer-area').value = '';
+            }
+        });
+        
+        // Get feedback button
+        getFeedbackBtn.addEventListener('click', () => {
+            const answer = document.querySelector('.answer-area').value;
+            
+            if (answer.trim().length === 0) {
+                alert('Please provide an answer before requesting feedback.');
+                return;
+            }
+            
+            // In a real app, this would be AI-generated feedback
+            const feedback = `Good effort! Your answer is ${answer.length > 100 ? 'detailed' : 'concise'}. Consider adding more specific examples and quantifying your achievements where possible. Remember to structure your answers using the STAR method (Situation, Task, Action, Result) for behavioral questions.`;
+            
+            alert(`FEEDBACK:\n\n${feedback}\n\nIn a real application, this would be detailed AI-generated feedback with specific suggestions for improvement.`);
+        });
+        
+        // Timer functionality
+        let timerInterval;
+        let timeLeft = 5 * 60; // 5 minutes in seconds
+        
+        function startTimer() {
+            timeLeft = 5 * 60;
+            updateTimerDisplay();
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up! Consider practicing to give more concise answers.");
+                }
+            }, 1000);
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 5 * 60;
+            updateTimerDisplay();
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Change color when time is running low
+            if (timeLeft < 60) {
+                timerElement.style.color = '#e53e3e';
+            } else {
+                timerElement.style.color = '#3a86ff';
+            }
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Update active nav link based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

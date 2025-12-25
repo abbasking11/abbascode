@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project | Aspirasys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../asset/css/main.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <style>
+        /* Project-specific styles */
+        .project-view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .view-toggle-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .view-toggle-btn:hover {
+            background-color: var(--background);
+            color: var(--text-primary);
+        }
+        
+        .view-toggle-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Kanban Board Styles */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .kanban-column {
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            max-height: 700px;
+        }
+        
+        .column-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .column-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .task-count {
+            background-color: var(--background);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+        }
+        
+        .tasks-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .task-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            cursor: move;
+            transition: all 0.2s;
+            border-left: 4px solid var(--border);
+        }
+        
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-card.high {
+            border-left-color: var(--error);
+        }
+        
+        .task-card.medium {
+            border-left-color: var(--warning);
+        }
+        
+        .task-card.low {
+            border-left-color: var(--success);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .task-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .task-priority {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .task-priority.high {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+        
+        .task-priority.medium {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .task-priority.low {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .task-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .task-assignee {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .assignee-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .task-due-date {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* List View Styles */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .project-item {
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        
+        .project-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: var(--radius);
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .project-content {
+            flex: 1;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .project-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+        }
+        
+        .project-status.active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .project-status.on-hold {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .project-status.completed {
+            background-color: rgba(156, 163, 175, 0.1);
+            color: #6B7280;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .project-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .progress-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 40px;
+        }
+        
+        @media (max-width: 1024px) {
+            .kanban-board {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .project-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .project-progress {
+                min-width: auto;
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .project-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .project-progress {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <!-- Same sidebar structure as dashboard -->
+        </aside>
+        
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>My Projects</h1>
+                    <p class="subtitle">Manage and track your projects</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-primary" id="addProjectBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>New Project</span>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <!-- View Toggle -->
+                <div class="section">
+                    <div class="project-view-toggle">
+                        <button class="view-toggle-btn active" data-view="kanban">
+                            <i class="fas fa-th-large"></i>
+                            <span>Kanban Board</span>
+                        </button>
+                        <button class="view-toggle-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                            <span>List View</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kanban Board (Default View) -->
+                <div class="section" id="kanbanView">
+                    <div class="kanban-board">
+                        <!-- To Do Column -->
+                        <div class="kanban-column" id="todoColumn">
+                            <div class="column-header">
+                                <h3 class="column-title">To Do</h3>
+                                <span class="task-count">3 tasks</span>
+                            </div>
+                            <div class="tasks-list" id="todoTasks">
+                                <!-- Tasks will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- In Progress Column -->
+                        <div class="kanban-column" id="progressColumn">
+                            <div class="column-header">
+                                <h3 class="column-title">In Progress</h3>
+                                <span class="task-count">4 tasks</span>
+                            </div>
+                            <div class="tasks-list" id="progressTasks">
+                                <!-- Tasks will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Review Column -->
+                        <div class="kanban-column" id="reviewColumn">
+                            <div class="column-header">
+                                <h3 class="column-title">Review</h3>
+                                <span class="task-count">2 tasks</span>
+                            </div>
+                            <div class="tasks-list" id="reviewTasks">
+                                <!-- Tasks will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Done Column -->
+                        <div class="kanban-column" id="doneColumn">
+                            <div class="column-header">
+                                <h3 class="column-title">Done</h3>
+                                <span class="task-count">5 tasks</span>
+                            </div>
+                            <div class="tasks-list" id="doneTasks">
+                                <!-- Tasks will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- List View (Hidden by Default) -->
+                <div class="section" id="listView" style="display: none;">
+                    <div class="projects-list" id="projectsList">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../asset/js/navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample projects data
+            const projects = [
+                { id: 1, name: "E-commerce Redesign", status: "active", progress: 75, description: "Redesign and rebuild the company e-commerce platform", dueDate: "2024-02-15", tasks: 24, team: ["JD", "AS", "MR"] },
+                { id: 2, name: "Mobile App Development", status: "active", progress: 60, description: "Develop a cross-platform mobile application", dueDate: "2024-03-01", tasks: 18, team: ["JD", "KT"] },
+                { id: 3, name: "Cloud Migration", status: "on-hold", progress: 30, description: "Migrate on-premise infrastructure to cloud", dueDate: "2024-03-20", tasks: 12, team: ["MR", "LP"] },
+                { id: 4, name: "Internal Tools Revamp", status: "active", progress: 90, description: "Update internal tools and dashboards", dueDate: "2024-01-31", tasks: 8, team: ["JD"] },
+                { id: 5, name: "Security Audit", status: "completed", progress: 100, description: "Conduct security audit and implement fixes", dueDate: "2023-12-15", tasks: 15, team: ["AS", "MR"] }
+            ];
+            
+            // Sample tasks data
+            const tasks = [
+                { id: 1, title: "Design review meeting", description: "Review UI designs with design team", priority: "medium", assignee: "AS", dueDate: "2024-01-18", status: "todo" },
+                { id: 2, title: "API documentation", description: "Document new API endpoints", priority: "low", assignee: "MR", dueDate: "2024-01-19", status: "todo" },
+                { id: 3, title: "Homepage redesign", description: "Implement new homepage design", priority: "high", assignee: "JD", dueDate: "2024-01-17", status: "progress" },
+                { id: 4, title: "Database optimization", description: "Optimize database queries for performance", priority: "high", assignee: "MR", dueDate: "2024-01-20", status: "progress" },
+                { id: 5, title: "User testing session", description: "Conduct user testing for new features", priority: "medium", assignee: "KT", dueDate: "2024-01-16", status: "review" },
+                { id: 6, title: "Bug fixes", description: "Fix reported bugs from testing", priority: "high", assignee: "JD", dueDate: "2024-01-15", status: "done" },
+                { id: 7, title: "Deploy to staging", description: "Deploy latest changes to staging environment", priority: "medium", assignee: "AS", dueDate: "2024-01-14", status: "done" }
+            ];
+            
+            // Load tasks for kanban board
+            function loadKanbanBoard() {
+                const columns = {
+                    todo: document.getElementById('todoTasks'),
+                    progress: document.getElementById('progressTasks'),
+                    review: document.getElementById('reviewTasks'),
+                    done: document.getElementById('doneTasks')
+                };
+                
+                // Clear all columns
+                Object.values(columns).forEach(column => column.innerHTML = '');
+                
+                // Add tasks to columns
+                tasks.forEach(task => {
+                    const taskElement = createTaskElement(task);
+                    columns[task.status].appendChild(taskElement);
+                });
+                
+                // Update task counts
+                updateTaskCounts();
+            }
+            
+            // Create task element
+            function createTaskElement(task) {
+                const element = document.createElement('div');
+                element.className = `task-card ${task.priority}`;
+                element.draggable = true;
+                element.dataset.id = task.id;
+                
+                const dueDate = new Date(task.dueDate);
+                const formattedDate = dueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                
+                element.innerHTML = `
+                    <div class="task-header">
+                        <h4 class="task-title">${task.title}</h4>
+                        <span class="task-priority ${task.priority}">${task.priority}</span>
+                    </div>
+                    <p class="task-description">${task.description}</p>
+                    <div class="task-footer">
+                        <div class="task-assignee">
+                            <div class="assignee-avatar">${task.assignee}</div>
+                            <span>${task.assignee}</span>
+                        </div>
+                        <div class="task-due-date">
+                            <i class="fas fa-calendar"></i>
+                            <span>${formattedDate}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Add drag events
+                element.addEventListener('dragstart', handleDragStart);
+                
+                return element;
+            }
+            
+            // Update task counts
+            function updateTaskCounts() {
+                const counts = {
+                    todo: tasks.filter(t => t.status === 'todo').length,
+                    progress: tasks.filter(t => t.status === 'progress').length,
+                    review: tasks.filter(t => t.status === 'review').length,
+                    done: tasks.filter(t => t.status === 'done').length
+                };
+                
+                document.querySelector('#todoColumn .task-count').textContent = `${counts.todo} task${counts.todo !== 1 ? 's' : ''}`;
+                document.querySelector('#progressColumn .task-count').textContent = `${counts.progress} task${counts.progress !== 1 ? 's' : ''}`;
+                document.querySelector('#reviewColumn .task-count').textContent = `${counts.review} task${counts.review !== 1 ? 's' : ''}`;
+                document.querySelector('#doneColumn .task-count').textContent = `${counts.done} task${counts.done !== 1 ? 's' : ''}`;
+            }
+            
+            // Load projects for list view
+            function loadProjectsList() {
+                const list = document.getElementById('projectsList');
+                list.innerHTML = '';
+                
+                projects.forEach(project => {
+                    const projectElement = document.createElement('div');
+                    projectElement.className = 'project-item';
+                    
+                    const dueDate = new Date(project.dueDate);
+                    const formattedDate = dueDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                    
+                    projectElement.innerHTML = `
+                        <div class="project-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">${project.name}</h3>
+                                <span class="project-status ${project.status}">${project.status}</span>
+                            </div>
+                            <p class="project-description">${project.description}</p>
+                            <div class="project-meta">
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${project.progress}%"></div>
+                                    </div>
+                                    <span class="progress-text">${project.progress}%</span>
+                                </div>
+                                <span><i class="fas fa-tasks"></i> ${project.tasks} tasks</span>
+                                <span><i class="fas fa-users"></i> ${project.team.length} members</span>
+                                <span><i class="fas fa-calendar"></i> Due: ${formattedDate}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    list.appendChild(projectElement);
+                });
+            }
+            
+            // View toggle functionality
+            document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    if (view === 'kanban') {
+                        document.getElementById('kanbanView').style.display = 'block';
+                        document.getElementById('listView').style.display = 'none';
+                    } else {
+                        document.getElementById('kanbanView').style.display = 'none';
+                        document.getElementById('listView').style.display = 'block';
+                        loadProjectsList();
+                    }
+                });
+            });
+            
+            // Drag and drop functionality
+            let draggedTask = null;
+            
+            function handleDragStart(e) {
+                draggedTask = this;
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/html', this.innerHTML);
+                this.classList.add('dragging');
+            }
+            
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                this.classList.add('drag-over');
+            }
+            
+            function handleDragLeave(e) {
+                this.classList.remove('drag-over');
+            }
+            
+            function handleDrop(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (draggedTask) {
+                    const newStatus = this.closest('.kanban-column').id.replace('Column', '');
+                    const taskId = parseInt(draggedTask.dataset.id);
+                    
+                    // Update task status
+                    const task = tasks.find(t => t.id === taskId);
+                    if (task) {
+                        task.status = newStatus;
+                        loadKanbanBoard();
+                    }
+                    
+                    draggedTask.classList.remove('dragging');
+                    draggedTask = null;
+                }
+            }
+            
+            // Initialize drag and drop
+            document.querySelectorAll('.tasks-list').forEach(list => {
+                list.addEventListener('dragover', handleDragOver);
+                list.addEventListener('dragleave', handleDragLeave);
+                list.addEventListener('drop', handleDrop);
+            });
+            
+            // Initialize
+            loadKanbanBoard();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Timesheet | Aspirasys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../asset/css/main.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<style>
+    
+            .summary-cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .summary-card {
+                background-color: var(--secondary);
+                border-radius: var(--radius);
+                padding: 1.5rem;
+                box-shadow: var(--shadow);
+            }
+            
+            .summary-card h3 {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--text-secondary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .summary-value {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 1rem;
+            }
+            
+            .summary-progress {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .summary-progress span {
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+            }
+            
+            .table-container {
+                background-color: var(--secondary);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                overflow: hidden;
+            }
+            
+            .table-header {
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .table-header h3 {
+                font-size: 1.25rem;
+                font-weight: 600;
+                margin: 0;
+            }
+            
+            .table-actions {
+                display: flex;
+                gap: 1rem;
+            }
+            
+            .table-responsive {
+                overflow-x: auto;
+            }
+            
+            .timesheet-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            
+            .timesheet-table th {
+                background-color: var(--background);
+                padding: 1rem;
+                text-align: left;
+                font-weight: 600;
+                color: var(--text-primary);
+                border-bottom: 1px solid var(--border);
+                white-space: nowrap;
+            }
+            
+            .timesheet-table td {
+                padding: 1rem;
+                border-bottom: 1px solid var(--border);
+                color: var(--text-primary);
+            }
+            
+            .timesheet-table tbody tr:hover {
+                background-color: var(--background);
+            }
+            
+            .timesheet-table tfoot {
+                background-color: var(--background);
+            }
+            
+            .timesheet-table tfoot td {
+                font-weight: 600;
+                padding: 1rem;
+            }
+            
+            .status-badge {
+                padding: 0.25rem 0.75rem;
+                border-radius: 1rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+            
+            .status-badge.approved {
+                background-color: rgba(16, 185, 129, 0.1);
+                color: var(--success);
+            }
+            
+            .status-badge.pending {
+                background-color: rgba(245, 158, 11, 0.1);
+                color: var(--warning);
+            }
+            
+            .status-badge.rejected {
+                background-color: rgba(239, 68, 68, 0.1);
+                color: var(--error);
+            }
+            
+            @media (max-width: 768px) {
+                .table-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1rem;
+                }
+                
+                .table-actions {
+                    width: 100%;
+                    justify-content: flex-start;
+                }
+                
+                .summary-cards {
+                    grid-template-columns: 1fr;
+                }
+            }
+     
+        
+</style>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Same structure, different active item) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Aspirasys</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="daily-goals.html">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Daily Goals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="my-timesheet.html">
+                            <i class="fas fa-clock"></i>
+                            <span>My Timesheet</span>
+                        </a>
+                    </li>
+                    <!-- Other menu items -->
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563EB&color=fff&bold=true" alt="User Avatar">
+                    </div>
+                    <div class="user-info">
+                        <h4>John Doe</h4>
+                        <p>Software Engineer</p>
+                    </div>
+                    <a href="my-profile.html" class="profile-link">
+                        <i class="fas fa-user-cog"></i>
+                    </a>
+                </div>
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>My Timesheet</h1>
+                    <p class="subtitle">Track and submit your working hours</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Week 03, Jan 2024</span>
+                    </div>
+                    <button class="btn-primary" id="addEntryBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Entry</span>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <!-- Timesheet Summary -->
+                <div class="section">
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <h3>Total Hours This Week</h3>
+                            <div class="summary-value">42.5</div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <span>85% of target (50h)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <h3>Approved Hours</h3>
+                            <div class="summary-value">38.0</div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 90%"></div>
+                                </div>
+                                <span>90% approved</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <h3>Pending Approval</h3>
+                            <div class="summary-value">4.5</div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 10%"></div>
+                                </div>
+                                <span>1 entry pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timesheet Table -->
+                <div class="section">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>Timesheet Entries</h3>
+                            <div class="table-actions">
+                                <button class="btn-secondary" id="exportBtn">
+                                    <i class="fas fa-download"></i>
+                                    <span>Export</span>
+                                </button>
+                                <button class="btn-primary" id="submitBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Submit for Approval</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="timesheet-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Project</th>
+                                        <th>Task</th>
+                                        <th>Hours</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="timesheetBody">
+                                    <!-- Timesheet entries will be loaded here -->
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3"><strong>Total</strong></td>
+                                        <td><strong id="totalHours">0.0</strong></td>
+                                        <td colspan="2"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Entry Modal -->
+    <div class="modal" id="addEntryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Timesheet Entry</h3>
+                <button class="modal-close" id="closeEntryModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="entryForm">
+                    <div class="form-group">
+                        <label for="entryDate">Date</label>
+                        <input type="date" id="entryDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="entryProject">Project</label>
+                        <select id="entryProject" required>
+                            <option value="">Select Project</option>
+                            <option value="project1">E-commerce Redesign</option>
+                            <option value="project2">Mobile App Development</option>
+                            <option value="project3">Cloud Migration</option>
+                            <option value="project4">Internal Tools</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="entryTask">Task</label>
+                        <input type="text" id="entryTask" placeholder="Enter task description" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entryHours">Hours</label>
+                            <input type="number" id="entryHours" min="0.5" max="12" step="0.5" value="8" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="entryCategory">Category</label>
+                            <select id="entryCategory">
+                                <option value="development">Development</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="research">Research</option>
+                                <option value="documentation">Documentation</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" id="cancelEntryBtn">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Entry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <script src="../asset/js/navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample timesheet data
+            const timesheetEntries = [
+                { id: 1, date: '2024-01-15', project: 'E-commerce Redesign', task: 'Frontend component development', hours: 7.5, category: 'development', status: 'approved' },
+                { id: 2, date: '2024-01-15', project: 'E-commerce Redesign', task: 'Team sync meeting', hours: 1.0, category: 'meeting', status: 'approved' },
+                { id: 3, date: '2024-01-16', project: 'Mobile App Development', task: 'API integration', hours: 6.0, category: 'development', status: 'approved' },
+                { id: 4, date: '2024-01-16', project: 'Mobile App Development', task: 'Code review', hours: 2.0, category: 'development', status: 'approved' },
+                { id: 5, date: '2024-01-17', project: 'Cloud Migration', task: 'Database migration planning', hours: 5.5, category: 'research', status: 'approved' },
+                { id: 6, date: '2024-01-17', project: 'Cloud Migration', task: 'Documentation', hours: 3.0, category: 'documentation', status: 'approved' },
+                { id: 7, date: '2024-01-18', project: 'Internal Tools', task: 'Dashboard widget development', hours: 8.0, category: 'development', status: 'approved' },
+                { id: 8, date: '2024-01-19', project: 'E-commerce Redesign', task: 'Bug fixing and optimization', hours: 7.0, category: 'development', status: 'approved' },
+                { id: 9, date: '2024-01-19', project: 'Mobile App Development', task: 'Client demo preparation', hours: 2.5, category: 'meeting', status: 'pending' }
+            ];
+            
+            // Load timesheet table
+            function loadTimesheet() {
+                const tbody = document.getElementById('timesheetBody');
+                tbody.innerHTML = '';
+                
+                let totalHours = 0;
+                
+                timesheetEntries.forEach(entry => {
+                    totalHours += entry.hours;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${formatDate(entry.date)}</td>
+                        <td>${entry.project}</td>
+                        <td>${entry.task}</td>
+                        <td>${entry.hours}</td>
+                        <td><span class="status-badge ${entry.status}">${entry.status}</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="icon-btn edit-entry" data-id="${entry.id}">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn delete-entry" data-id="${entry.id}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                    
+                    // Add event listeners
+                    row.querySelector('.edit-entry').addEventListener('click', () => editEntry(entry.id));
+                    row.querySelector('.delete-entry').addEventListener('click', () => deleteEntry(entry.id));
+                });
+                
+                document.getElementById('totalHours').textContent = totalHours.toFixed(1);
+            }
+            
+            // Format date
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            }
+            
+            // Initialize
+            loadTimesheet();
+            
+            // Set default date to today
+            document.getElementById('entryDate').valueAsDate = new Date();
+        });
+        
+        // Add Timesheet-specific CSS
+        const style = document.createElement('style');
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project | Aspirasys</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* COMMON CSS FOR ALL PAGES - DO NOT CHANGE */
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --background: #F3F4F6;
+            --secondary: #FFFFFF;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --border: #E5E7EB;
+            --radius: 12px;
+            --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: var(--background);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+        
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* SIDEBAR - SAME FOR ALL PAGES */
+        .sidebar {
+            width: 250px;
+            background: var(--secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 24px;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 5px 0;
+        }
+        
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-item a:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        
+        .nav-item.active a {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            font-weight: 600;
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+        
+        /* MAIN CONTENT - SAME FOR ALL PAGES */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+        }
+        
+        .main-header {
+            background: var(--secondary);
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+        
+        .header-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .date-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .content-area {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        
+        /* HAMBURGER MENU - MOBILE */
+        .hamburger-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            z-index: 101;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* PROJECT-SPECIFIC STYLES */
+        .projects-view-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .view-btn {
+            padding: 10px 20px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-btn:hover {
+            background: var(--background);
+        }
+        
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Kanban Board */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .kanban-column {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            max-height: 600px;
+        }
+        
+        .column-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .column-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .task-count {
+            background: var(--background);
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .tasks-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            cursor: move;
+            transition: all 0.3s;
+            border-left: 4px solid var(--border);
+        }
+        
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-card.high {
+            border-left-color: var(--error);
+        }
+        
+        .task-card.medium {
+            border-left-color: var(--warning);
+        }
+        
+        .task-card.low {
+            border-left-color: var(--success);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .task-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .task-priority {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        
+        .task-priority.high {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+        
+        .task-priority.medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .task-priority.low {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .task-description {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .task-assignee {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .assignee-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .task-due-date {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Project Cards View */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .project-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .project-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .project-status.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .project-status.pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .project-status.completed {
+            background: rgba(156, 163, 175, 0.1);
+            color: #6B7280;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+        
+        .project-progress {
+            margin-top: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                transition: transform 0.3s;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .kanban-board {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-header {
+                padding: 15px;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+            
+            .hamburger-btn {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="hamburger-btn" id="hamburgerBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Aspirasys</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="daily-goals.html">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Daily Goals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="my-timesheet.html">
+                            <i class="fas fa-clock"></i>
+                            <span>My Timesheet</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="my-project.html">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>My Project</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="my-course.html">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>My Course</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="my-interview.html">
+                            <i class="fas fa-comments"></i>
+                            <span>My Interview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="achievement.html">
+                            <i class="fas fa-trophy"></i>
+                            <span>Achievement</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="announcement.html">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Announcement</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="my-profile.html">
+                            <i class="fas fa-user-cog"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <h4>John Doe</h4>
+                        <p>Software Engineer</p>
+                    </div>
+                </div>
+                <a href="../index.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>My Projects</h1>
+                    <p class="subtitle">Manage and track your projects</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="currentDate">January 15, 2024</span>
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        <span>New Project</span>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <!-- View Toggle -->
+                <div class="section">
+                    <div class="projects-view-toggle">
+                        <button class="view-btn active" data-view="kanban">
+                            <i class="fas fa-th-large"></i>
+                            <span>Kanban Board</span>
+                        </button>
+                        <button class="view-btn" data-view="grid">
+                            <i class="fas fa-grid"></i>
+                            <span>Project Cards</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Kanban Board -->
+                <div class="section" id="kanbanView">
+                    <div class="kanban-board">
+                        <!-- To Do Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3 class="column-title">To Do</h3>
+                                <span class="task-count">3 tasks</span>
+                            </div>
+                            <div class="tasks-list">
+                                <div class="task-card high">
+                                    <div class="task-header">
+                                        <h4 class="task-title">Design Review Meeting</h4>
+                                        <span class="task-priority high">High</span>
+                                    </div>
+                                    <p class="task-description">Review UI designs with design team</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">AS</div>
+                                            <span>Alex Smith</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 18</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-card medium">
+                                    <div class="task-header">
+                                        <h4 class="task-title">API Documentation</h4>
+                                        <span class="task-priority medium">Medium</span>
+                                    </div>
+                                    <p class="task-description">Document new API endpoints</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">MR</div>
+                                            <span>Mike Rogers</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 19</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- In Progress Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3 class="column-title">In Progress</h3>
+                                <span class="task-count">4 tasks</span>
+                            </div>
+                            <div class="tasks-list">
+                                <div class="task-card high">
+                                    <div class="task-header">
+                                        <h4 class="task-title">Homepage Redesign</h4>
+                                        <span class="task-priority high">High</span>
+                                    </div>
+                                    <p class="task-description">Implement new homepage design</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">JD</div>
+                                            <span>John Doe</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 17</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-card high">
+                                    <div class="task-header">
+                                        <h4 class="task-title">Database Optimization</h4>
+                                        <span class="task-priority high">High</span>
+                                    </div>
+                                    <p class="task-description">Optimize database queries for performance</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">MR</div>
+                                            <span>Mike Rogers</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 20</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Review Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3 class="column-title">Review</h3>
+                                <span class="task-count">2 tasks</span>
+                            </div>
+                            <div class="tasks-list">
+                                <div class="task-card medium">
+                                    <div class="task-header">
+                                        <h4 class="task-title">User Testing Session</h4>
+                                        <span class="task-priority medium">Medium</span>
+                                    </div>
+                                    <p class="task-description">Conduct user testing for new features</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">KT</div>
+                                            <span>Karen Taylor</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 16</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Done Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3 class="column-title">Done</h3>
+                                <span class="task-count">5 tasks</span>
+                            </div>
+                            <div class="tasks-list">
+                                <div class="task-card low">
+                                    <div class="task-header">
+                                        <h4 class="task-title">Bug Fixes</h4>
+                                        <span class="task-priority low">Low</span>
+                                    </div>
+                                    <p class="task-description">Fix reported bugs from testing</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">JD</div>
+                                            <span>John Doe</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 15</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-card medium">
+                                    <div class="task-header">
+                                        <h4 class="task-title">Deploy to Staging</h4>
+                                        <span class="task-priority medium">Medium</span>
+                                    </div>
+                                    <p class="task-description">Deploy latest changes to staging environment</p>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">AS</div>
+                                            <span>Alex Smith</span>
+                                        </div>
+                                        <div class="task-due-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Jan 14</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Cards (Hidden by Default) -->
+                <div class="section" id="gridView" style="display: none;">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">E-commerce Redesign</h3>
+                                <span class="project-status active">Active</span>
+                            </div>
+                            <p class="project-description">Redesign and rebuild the company e-commerce platform with modern UI/UX</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-tasks"></i> 24 tasks</span>
+                                <span><i class="fas fa-users"></i> 3 members</span>
+                                <span><i class="fas fa-calendar"></i> Due: Feb 15</span>
+                            </div>
+                            <div class="project-progress">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">Mobile App Development</h3>
+                                <span class="project-status active">Active</span>
+                            </div>
+                            <p class="project-description">Develop a cross-platform mobile application for customer engagement</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-tasks"></i> 18 tasks</span>
+                                <span><i class="fas fa-users"></i> 2 members</span>
+                                <span><i class="fas fa-calendar"></i> Due: Mar 1</span>
+                            </div>
+                            <div class="project-progress">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>60%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">Cloud Migration</h3>
+                                <span class="project-status pending">Pending</span>
+                            </div>
+                            <p class="project-description">Migrate on-premise infrastructure to cloud platform</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-tasks"></i> 12 tasks</span>
+                                <span><i class="fas fa-users"></i> 2 members</span>
+                                <span><i class="fas fa-calendar"></i> Due: Mar 20</span>
+                            </div>
+                            <div class="project-progress">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>30%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+            
+            // Mobile sidebar toggle
+            const sidebar = document.getElementById('sidebar');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            
+            hamburgerBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+                if (sidebar.classList.contains('active')) {
+                    this.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    this.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 && 
+                    !sidebar.contains(e.target) && 
+                    !hamburgerBtn.contains(e.target) &&
+                    sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                    hamburgerBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // View toggle functionality
+            const viewBtns = document.querySelectorAll('.view-btn');
+            const kanbanView = document.getElementById('kanbanView');
+            const gridView = document.getElementById('gridView');
+            
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show/hide views
+                    const view = this.dataset.view;
+                    if (view === 'kanban') {
+                        kanbanView.style.display = 'block';
+                        gridView.style.display = 'none';
+                    } else {
+                        kanbanView.style.display = 'none';
+                        gridView.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Simple drag and drop functionality
+            const taskCards = document.querySelectorAll('.task-card');
+            const columns = document.querySelectorAll('.tasks-list');
+            
+            taskCards.forEach(task => {
+                task.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.outerHTML);
+                    this.style.opacity = '0.5';
+                });
+                
+                task.addEventListener('dragend', function() {
+                    this.style.opacity = '1';
+                });
+            });
+            
+            columns.forEach(column => {
+                column.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+                });
+                
+                column.addEventListener('dragleave', function() {
+                    this.style.backgroundColor = '';
+                });
+                
+                column.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = '';
+                    
+                    const taskHTML = e.dataTransfer.getData('text/plain');
+                    if (taskHTML) {
+                        this.insertAdjacentHTML('beforeend', taskHTML);
+                    }
+                });
+            });
+            
+            // Check screen size on load and resize
+            function checkScreenSize() {
+                if (window.innerWidth <= 768) {
+                    hamburgerBtn.style.display = 'flex';
+                } else {
+                    hamburgerBtn.style.display = 'none';
+                    sidebar.classList.remove('active');
+                    hamburgerBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            }
+            
+            checkScreenSize();
+            window.addEventListener('resize', checkScreenSize);
+        });
+    </script>
+</body>
+</html>
